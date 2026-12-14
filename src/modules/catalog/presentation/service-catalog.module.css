@@ -1,0 +1,255 @@
+.workspace {
+  display: grid;
+  gap: 28px;
+}
+
+.catalogTop {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.catalogTop > :first-child {
+  grid-row: span 2;
+}
+
+.categoryList,
+.serviceList {
+  display: grid;
+  gap: 12px;
+}
+
+.categoryList {
+  margin-top: 18px;
+}
+
+.categoryRow {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 120px auto;
+  align-items: start;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.categoryReadOnly {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.serviceCard {
+  padding: 22px;
+}
+
+.serviceHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.serviceHeading h3 {
+  font-size: 19px;
+  letter-spacing: -0.3px;
+}
+
+.serviceHeading .eyebrow {
+  margin-bottom: 4px;
+}
+
+.serviceSummary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.serviceSummary span {
+  display: grid;
+  gap: 4px;
+}
+
+.serviceSummary b {
+  font-size: 15px;
+}
+
+.serviceSummary small,
+.scopeNote {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.serviceDetails {
+  margin-top: 14px;
+}
+
+.serviceDetails summary {
+  width: fit-content;
+  color: var(--violet);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.serviceDetails summary:focus-visible {
+  outline: 3px solid var(--violet-soft);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.formColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.providerList {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.providerList legend {
+  padding: 0 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.providerOption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 2px;
+  font-size: 13px;
+}
+
+.providerOption input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--violet);
+}
+
+.scopeNote {
+  margin-top: 14px;
+  text-align: right;
+}
+
+:global(.catalog-panel) {
+  padding: 20px;
+}
+
+:global(.catalog-form) {
+  display: grid;
+  gap: 13px;
+  margin-top: 16px;
+}
+
+:global(.catalog-form .field input),
+:global(.catalog-form .field select),
+:global(.catalog-form .field textarea),
+:global(.categoryRow input),
+:global(.categoryRow select) {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #dcd7e1;
+  border-radius: 9px;
+  outline-color: var(--violet);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+:global(.catalog-form .field textarea) {
+  resize: vertical;
+}
+
+:global(.catalog-form--inline) {
+  grid-template-columns: minmax(140px, 1fr) auto;
+  align-items: end;
+}
+
+:global(.catalog-form--inline .form-message) {
+  grid-column: 1 / -1;
+}
+
+:global(.catalog-note) {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+:global(.catalog-form .form-message),
+:global(.categoryRow .form-message) {
+  margin: 0;
+  color: #a3344d;
+  font-size: 12px;
+}
+
+:global(.catalog-form .form-message--success),
+:global(.categoryRow .form-message--success) {
+  color: #0d7d55;
+}
+
+@media (max-width: 1080px) {
+  .catalogTop {
+    grid-template-columns: 1fr;
+  }
+
+  .catalogTop > :first-child {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  :global(.catalog-panel),
+  .serviceCard {
+    padding: 16px;
+  }
+
+  .categoryRow {
+    grid-template-columns: minmax(0, 1fr) 100px;
+  }
+
+  .categoryRow :global(.button) {
+    grid-column: 1 / -1;
+  }
+
+  .categoryRow :global(.form-message) {
+    grid-column: 1 / -1;
+  }
+
+  .serviceHeading {
+    flex-direction: column;
+  }
+
+  .serviceSummary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .formColumns {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.catalog-form--inline) {
+    grid-template-columns: 1fr;
+  }
+
+  .scopeNote {
+    text-align: left;
+  }
+}

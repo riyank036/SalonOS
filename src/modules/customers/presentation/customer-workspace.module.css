@@ -1,0 +1,57 @@
+.workspace { display: grid; gap: 28px; }
+.createCard, .searchCard, .customerCard { min-width: 0; }
+.customerForm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; align-items: end; }
+.customerForm > .helper, .customerForm > .form-message { grid-column: 1 / -1; margin: 0; }
+.helper { color: var(--ink-muted, #687083); font-size: 13px; line-height: 1.5; margin: 0; }
+.customerForm > button { justify-self: start; }
+.searchCard { margin: 0 0 18px; }
+.searchForm { display: grid; grid-template-columns: minmax(240px, 1fr) 180px auto; gap: 14px; align-items: end; }
+.searchActions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.searchCard .helper { margin-top: 10px; }
+.customerGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.customerCard { display: grid; gap: 18px; }
+.customerHeading, .detailHeading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.customerHeading h3, .detailHeading h2 { margin: 4px 0 0; }
+.customerHeading h3 a { color: inherit; text-decoration: none; }
+.customerHeading h3 a:hover { color: var(--brand-primary, #5644b4); text-decoration: underline; }
+.contactList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.contactList span { display: grid; min-width: 0; gap: 4px; }
+.contactList small { color: var(--ink-muted, #687083); }
+.contactList b { overflow-wrap: anywhere; font-size: 14px; font-weight: 550; }
+.profileLink, .backLink { color: var(--brand-primary, #5644b4); font-size: 14px; font-weight: 650; text-decoration: none; }
+.profileLink:hover, .backLink:hover { text-decoration: underline; }
+.detailWorkspace { display: grid; gap: 18px; }
+.detailHeading { padding: 2px 0 4px; }
+.detailHeading h2 { font-size: clamp(24px, 3vw, 32px); }
+.detailHeading p:last-child { color: var(--ink-muted, #687083); margin: 8px 0 0; }
+.detailGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 18px; }
+.detailForm { display: grid; gap: 14px; }
+.detailForm > .form-message { margin: 0; }
+.noteDetails { padding: 14px 0; border-top: 1px solid var(--line, #e8e8ef); border-bottom: 1px solid var(--line, #e8e8ef); margin-bottom: 16px; }
+.noteDetails summary { cursor: pointer; font-size: 14px; font-weight: 650; padding: 3px 0; }
+.noteDetails summary:focus-visible { outline: 3px solid #a99bed; outline-offset: 3px; }
+.noteDetails form { margin-top: 16px; }
+.noteList, .consentList { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.noteList li, .consentList li { border: 1px solid var(--line, #e8e8ef); border-radius: 12px; padding: 14px; }
+.noteMeta { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; color: var(--ink-muted, #687083); font-size: 12px; }
+.noteList li p { line-height: 1.55; margin: 10px 0 0; overflow-wrap: anywhere; }
+.consentList li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.consentList li > div { display: grid; gap: 6px; }
+.consentList li > div:last-child { grid-template-columns: auto auto; align-items: center; gap: 10px; }
+.consentList span, .consentList time { color: var(--ink-muted, #687083); font-size: 12px; }
+.historyCard { grid-column: 1 / -1; }
+
+@media (max-width: 850px) {
+  .customerForm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .customerForm > button { grid-column: 1 / -1; }
+  .searchForm { grid-template-columns: minmax(0, 1fr) 180px; }
+  .searchActions { grid-column: 1 / -1; }
+}
+
+@media (max-width: 620px) {
+  .customerForm, .searchForm, .customerGrid, .detailGrid { grid-template-columns: minmax(0, 1fr); }
+  .customerForm > button, .searchActions, .historyCard { grid-column: 1; }
+  .contactList { grid-template-columns: minmax(0, 1fr); }
+  .consentList li > div:last-child { grid-template-columns: 1fr; }
+}
+

@@ -1,0 +1,39 @@
+.workspace { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+.createCard, .queueCard { min-width: 0; padding: 20px; }
+.form { display: grid; gap: 14px; }
+.customerField { max-width: 440px; }
+.serviceList { display: grid; gap: 10px; }
+.serviceOption { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, .8fr); gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--border-subtle, #e8e5ef); border-radius: var(--radius-md, 12px); }
+.serviceChoice { display: flex; align-items: flex-start; gap: 10px; min-width: 0; cursor: pointer; }
+.serviceChoice input { margin-top: 4px; accent-color: var(--brand-primary); }
+.serviceChoice span { display: grid; gap: 4px; min-width: 0; }
+.serviceChoice small, .helper { color: var(--text-muted); font-size: .88rem; }
+.helper { margin: 0; }
+.formActions { display: flex; flex-wrap: wrap; gap: 10px; }
+.queueList { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.queueEntry { display: grid; gap: 12px; min-width: 0; padding: 16px; border: 1px solid var(--border-subtle, #e8e5ef); border-radius: var(--radius-md, 12px); }
+.entryHeader { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.entryHeader h3 { margin: 0 0 4px; }
+.entryHeader p { margin: 0; color: var(--text-muted); font-size: .88rem; }
+.queueServices { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.queueService { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 10px 0; border-top: 1px solid var(--border-subtle, #e8e5ef); }
+.queueService span:first-child { font-weight: 650; }
+.queueService small { grid-column: 1 / -1; color: var(--text-muted); }
+.assignment { display: grid; gap: 12px; padding-top: 10px; border-top: 1px solid var(--border-subtle, #e8e5ef); }
+.assignmentServices { display: grid; gap: 10px; }
+.assignmentService { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, .8fr); gap: 12px; align-items: center; }
+.assignmentService span { font-weight: 650; }
+.detailLink { width: fit-content; color: var(--brand-primary); font-weight: 650; text-decoration: none; }
+.detailLink:hover { text-decoration: underline; }
+.queueEmpty { padding: 18px 0; }
+
+@media (max-width: 1000px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .createCard, .queueCard { padding: 16px; }
+  .serviceOption, .assignmentService { grid-template-columns: minmax(0, 1fr); }
+  .formActions { display: grid; }
+  .formActions button { width: 100%; }
+}

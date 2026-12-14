@@ -1,0 +1,244 @@
+.dashboard {
+  display: grid;
+  gap: 22px;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(270px, 0.9fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.sectionCard {
+  min-width: 0;
+  padding: 22px;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.sectionHeading h2 {
+  font-size: 21px;
+}
+
+.sectionHeading p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.textLink {
+  flex: 0 0 auto;
+  color: var(--violet-dark);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.textLink:focus-visible {
+  border-radius: 4px;
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
+
+.scheduleList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scheduleRow {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  border-top: 1px solid var(--line);
+}
+
+.time {
+  color: #4a4257;
+  font-size: 13px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.visit {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+}
+
+.personDot {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--violet-soft);
+  color: var(--violet-dark);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.visitDetails {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.visitDetails strong,
+.visitDetails span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visitDetails strong {
+  font-size: 13px;
+}
+
+.visitDetails span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.status {
+  text-transform: capitalize;
+}
+
+.availabilityCard {
+  padding: 22px;
+}
+
+.availabilityValue {
+  display: block;
+  margin-top: 24px;
+  color: var(--ink);
+  font-size: 40px;
+  font-weight: 750;
+  letter-spacing: -1.6px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.availabilityLabel {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.availabilitySummary {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: #4a4257;
+  font-size: 12px;
+}
+
+.availabilitySummary span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.availabilitySummary b {
+  font-variant-numeric: tabular-nums;
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.skeletonCard,
+.skeletonPanel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.skeletonCard {
+  height: 150px;
+}
+
+.skeletonPanel {
+  min-height: 330px;
+}
+
+.skeletonCard,
+.skeletonPanel {
+  background-image: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, 0.82) 45%, transparent 65%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position-x: -200%; }
+}
+
+@media (max-width: 1240px) {
+  .metricGrid,
+  .skeletonGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard {
+    gap: 16px;
+  }
+
+  .metricGrid,
+  .skeletonGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sectionCard,
+  .availabilityCard {
+    padding: 16px;
+  }
+
+  .scheduleRow {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 9px;
+    padding: 10px 0;
+  }
+
+  .scheduleRow > :last-child {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonCard,
+  .skeletonPanel {
+    animation: none;
+  }
+}

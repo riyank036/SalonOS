@@ -1,0 +1,293 @@
+.workspace {
+  display: grid;
+  gap: 28px;
+}
+
+.staffList {
+  display: grid;
+  gap: 16px;
+}
+
+.staffCard {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+}
+
+.staffHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.staffHeading h3 {
+  font-size: 19px;
+  letter-spacing: -0.3px;
+}
+
+.staffHeading .eyebrow {
+  margin-bottom: 4px;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.contactGrid span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.contactGrid small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.contactGrid b {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.staffDetails {
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.staffDetails summary {
+  width: fit-content;
+  color: var(--violet);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.staffDetails summary:focus-visible {
+  outline: 3px solid var(--violet-soft);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.formColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.scheduleForm {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.scheduleDays {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.scheduleDay,
+.branchChoices {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.scheduleDay legend,
+.branchChoices legend {
+  padding: 0 5px;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.dayOff,
+.branchChoices label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 28px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.dayOff input,
+.branchChoices input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--violet);
+}
+
+.breaks {
+  display: grid;
+  gap: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.breaks > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.breakRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.branchChoices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.readOnlySchedule {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.readOnlySchedule li {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 5px 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.readOnlySchedule small {
+  grid-column: 2;
+  color: var(--muted);
+}
+
+.exceptionList {
+  display: grid;
+  gap: 9px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exceptionList > li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.exceptionList > li > div {
+  display: grid;
+  gap: 4px;
+}
+
+.exceptionList small,
+.scopeNote {
+  color: var(--muted);
+}
+
+.scopeNote {
+  margin-top: 14px;
+  text-align: right;
+  font-size: 11px;
+}
+
+:global(.staff-panel) {
+  padding: 20px;
+}
+
+:global(.staff-form) {
+  display: grid;
+  gap: 13px;
+  margin-top: 15px;
+}
+
+:global(.staff-form .field input),
+:global(.staff-form .field select),
+:global(.staff-form .field textarea),
+.scheduleDay :global(.field input) {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #dcd7e1;
+  border-radius: 9px;
+  outline-color: var(--violet);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+:global(.staff-form .field textarea) {
+  resize: vertical;
+}
+
+:global(.staff-note) {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+:global(.staff-form .form-message),
+.scheduleForm :global(.form-message) {
+  margin: 0;
+  color: #a3344d;
+  font-size: 12px;
+}
+
+:global(.staff-form .form-message--success),
+.scheduleForm :global(.form-message--success) {
+  color: #0d7d55;
+}
+
+@media (max-width: 900px) {
+  .scheduleDays {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .staffCard,
+  :global(.staff-panel) {
+    padding: 16px;
+  }
+
+  .contactGrid,
+  .formColumns,
+  .branchChoices {
+    grid-template-columns: 1fr;
+  }
+
+  .breakRow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .breakRow :global(.button) {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .exceptionList > li {
+    align-items: flex-start;
+  }
+
+  .scopeNote {
+    text-align: left;
+  }
+}
